@@ -56,3 +56,54 @@
     </style>
 </head>
 <body>
+
+    <div class="page-container">
+        <img id="interactive-gif" src="secret-asset.gif" alt="Secret Room Animation" class="centered-gif">
+        <div id="text-prompt" class="pixel-text">ㅤㅤㅤㅤㅤ</div>
+    </div>
+
+    <audio id="bg-track" loop preload="auto">
+        <source src="music4.mp3" type="audio/mpeg">
+        <source src="music4.ogg" type="audio/ogg">
+    </audio>
+    <audio id="dialogue-sfx" src="snd_board_text_main_end.wav" preload="auto"></audio>
+
+    <script>
+        const music = document.getElementById('bg-track');
+        const sfx = document.getElementById('dialogue-sfx');
+        const gif = document.getElementById('interactive-gif');
+        const textPrompt = document.getElementById('text-prompt');
+
+        let index = 0;
+        const lines = [
+            "* WELL,",
+            "* SPRING CHANGED TO SUMMER, AND SUMMER CHANGED TO COLD.",
+            "* AND SURE ENOUGH,",
+            "* I AM THE FORGOTTEN MAN. WILL YOU FORGET ME TOO?"
+        ];
+
+        function startMusic() {
+            if (music.paused) music.play().catch(console.log);
+        }
+
+        gif.addEventListener('click', () => {
+            startMusic();
+            if (index < lines.length) {
+                textPrompt.textContent = lines[index++];
+                sfx.currentTime = 0;
+                sfx.play().catch(console.log);
+            } else {
+                textPrompt.style.display = 'none';
+            }
+        });
+
+        window.addEventListener('keydown', e => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                startMusic();
+            }
+        });
+    </script>
+
+</body>
+</html>
